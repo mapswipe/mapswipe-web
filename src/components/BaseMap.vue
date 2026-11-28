@@ -260,15 +260,18 @@ watchEffect((onCleanup) => {
 
       map.value.addSource(OVERLAY_SOURCE_NAME, {
         type: 'raster',
-        tiles: [getUpdatedUrl(raster.url)],
-        attribution: raster.credits,
-        ...getZoomRange(raster),
+        tiles: [getUpdatedUrl(raster.tileServer.url)],
+        attribution: raster.tileServer.credits,
+        ...getZoomRange(raster.tileServer),
       })
 
       map.value.addLayer({
         id: OVERLAY_RASTER_LAYER_NAME,
         type: 'raster',
         source: OVERLAY_SOURCE_NAME,
+        paint: {
+          'raster-opacity': raster.opacity,
+        },
       })
     } else {
       const { vector } = overlayTileServer

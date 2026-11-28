@@ -150,7 +150,10 @@ const overlayTileServer = computed(() => {
   if (isNotDefined(props.project.overlayTileServer)) {
     return {
       type: 'raster' as const,
-      raster: props.project.tileServerB,
+      raster: {
+        opacity: 1,
+        tileServer: props.project.tileServerB,
+      },
     } as OverlayTileServer
   }
 
@@ -287,7 +290,7 @@ const attribution = computed(() =>
     props.project.tileServer.credits,
     overlayTileServer.value.type === 'vector'
       ? overlayTileServer.value.vector.tileServer.credits
-      : overlayTileServer.value.raster.credits,
+      : overlayTileServer.value.raster.tileServer.credits,
   ].join('; '),
 )
 </script>
