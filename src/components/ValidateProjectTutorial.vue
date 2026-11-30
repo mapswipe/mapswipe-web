@@ -65,12 +65,14 @@ export default defineComponent({
     results: Record<string, number>
     userAttempts: number
     answersRevealed: boolean
+    transparent: boolean
   } {
     return {
       currentTaskIndex: 0,
       results: {},
       userAttempts: 0,
       answersRevealed: false,
+      transparent: false,
     }
   },
   computed: {
@@ -223,6 +225,7 @@ export default defineComponent({
           :task="tasks[currentTaskIndex]"
           :tileServer="tileServers.tileServer"
           :preEventTileServer="tileServers.preEventTileServer"
+          v-model:transparent="transparent"
           compact
         />
         <v-alert

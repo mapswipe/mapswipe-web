@@ -195,7 +195,16 @@
     "imageryIncompleteDescription": "Its imagery setup is incomplete. Please contact the project manager."
   },
   "validateProjectInstructions": {
-    "seenAll": "as soon as you have seen and classified all the features."
+    "seenAll": "as soon as you have seen and classified all the features.",
+    "compareTitle": "Compare the two images",
+    "compareDescription": "Every task shows two images of the same place.",
+    "beforeDescription": "the left image shows the place before the event.",
+    "afterDescription": "the right image shows the same place after the event.",
+    "compareReference": "Use the before image as your reference, then check the outlined shape in the after image.",
+    "toggleOpacityBothImages": "This works on both images at once.",
+    "zoomTitle": "Zoom in and out",
+    "zoomInstruction": "Use + and − on the after image, or scroll on either image. Both images zoom and move together.",
+    "resetBothImages": "Zoom both images back to the current shape"
   },
   "compareProject": {
     "before": "Before",

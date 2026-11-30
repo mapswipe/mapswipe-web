@@ -14,6 +14,9 @@ import { type PropType, defineComponent } from 'vue'
 const MAP_MIN_ZOOM_LEVEL = 0
 const MAP_MAX_ZOOM_LEVEL = 24
 
+const PRE_EVENT_COLOR = '#2DAC00'
+const POST_EVENT_COLOR = '#2563EB'
+
 // NOTE: A point or a very small feature is shown with this much ground around it
 const MIN_FIT_SIZE_IN_METERS = 20
 const FIT_PADDING_RATIO = 0.1
@@ -58,8 +61,9 @@ export default defineComponent({
       type: Boolean,
     },
   },
+  emits: ['update:transparent'],
   setup() {
-    return { MAP_MIN_ZOOM_LEVEL, MAP_MAX_ZOOM_LEVEL }
+    return { MAP_MIN_ZOOM_LEVEL, MAP_MAX_ZOOM_LEVEL, PRE_EVENT_COLOR, POST_EVENT_COLOR }
   },
   data(): {
     center: [number, number]
@@ -105,8 +109,11 @@ export default defineComponent({
       }
     },
     strokeColor() {
-      const color = hex2rgb(theme.light.accent, this.transparent ? 0.4 : 1)
-      return color
+      const color = this.preEventTileServer ? POST_EVENT_COLOR : theme.light.accent
+      return hex2rgb(color, this.transparent ? 0.4 : 1)
+    },
+    preEventStrokeColor() {
+      return hex2rgb(PRE_EVENT_COLOR, this.transparent ? 0.4 : 1)
     },
     preEventXyzUrl() {
       const tileServer = this.preEventTileServer
@@ -194,13 +201,18 @@ export default defineComponent({
         </ol-tile-layer>
         <ol-vector-layer :zIndex="3" :key="task.taskId">
           <ol-source-vector :features="taskFeatures" />
-          <ol-style :key="strokeColor">
-            <ol-style-stroke :color="strokeColor" :width="5" />
+          <ol-style :key="preEventStrokeColor">
+            <ol-style-stroke :color="preEventStrokeColor" :width="5" />
             <ol-style-fill color="#0000" />
           </ol-style>
         </ol-vector-layer>
       </ol-map>
-      <v-chip class="imagery-label" color="primary" size="small" variant="flat" label>
+      <v-chip
+        class="imagery-label text-white font-weight-bold"
+        :color="PRE_EVENT_COLOR"
+        variant="flat"
+        label
+      >
         {{ $t('validateProject.before') }}
       </v-chip>
     </div>
@@ -237,18 +249,28 @@ export default defineComponent({
             <ol-style-fill color="#0000" />
           </ol-style>
         </ol-vector-layer>
+        <ol-scaleline-control v-if="preEventTileServer" units="imperial" />
         <ol-scaleline-control />
       </ol-map>
-      <v-chip
-        v-if="preEventTileServer"
-        class="imagery-label"
-        color="primary"
-        size="small"
-        variant="flat"
-        label
-      >
-        {{ $t('validateProject.after') }}
-      </v-chip>
+      <template v-if="preEventTileServer">
+        <v-chip
+          class="imagery-label text-white font-weight-bold"
+          :color="POST_EVENT_COLOR"
+          variant="flat"
+          label
+        >
+          {{ $t('validateProject.after') }}
+        </v-chip>
+        <v-btn
+          class="opacity-toggle"
+          :title="$t('findProject.toggleOpacity')"
+          :icon="'mdi-eye'.concat(transparent ? '-off' : '')"
+          color="white"
+          variant="outlined"
+          size="small"
+          @click="$emit('update:transparent', !transparent)"
+        />
+      </template>
     </div>
   </div>
 </template>
@@ -273,16 +295,72 @@ export default defineComponent({
       left: 8px;
       pointer-events: none;
     }
+
+    .opacity-toggle {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      border-width: 2px;
+      background-color: rgba(0, 0, 0, 0.3);
+    }
   }
-}
 
-/* NOTE: Only the post-event map has zoom controls, placed away from the label */
-.maps .pre-event :deep(.ol-zoom) {
-  display: none;
-}
+  &.with-pre-event {
+    gap: 16px;
 
-.maps.with-pre-event :deep(.ol-zoom) {
-  left: auto;
-  right: 0.5em;
+    .imagery {
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    /* NOTE: Only the post-event map has zoom controls, placed above the opacity toggle */
+    .pre-event :deep(.ol-zoom) {
+      display: none;
+    }
+
+    :deep(.ol-zoom) {
+      top: auto;
+      left: auto;
+      right: 8px;
+      bottom: 52px;
+      border: 2px solid #fff;
+      border-radius: 18px;
+      background-color: rgba(0, 0, 0, 0.3);
+
+      button {
+        width: 32px;
+        height: 32px;
+        margin: 0;
+        font-size: 22px;
+        line-height: 1;
+        color: #fff;
+        background-color: transparent;
+      }
+
+      .ol-zoom-in {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 16px 16px 0 0;
+      }
+
+      .ol-zoom-out {
+        border-radius: 0 0 16px 16px;
+      }
+    }
+
+    :deep(.ol-attribution) {
+      top: 8px;
+      bottom: auto;
+
+      &.ol-uncollapsible {
+        top: 0;
+        border-radius: 0 0 0 4px;
+      }
+    }
+
+    /* NOTE: The metric scale line is added after the imperial one, so it sits above it */
+    :deep(.ol-scale-line ~ .ol-scale-line) {
+      bottom: 30px;
+    }
+  }
 }
 </style>

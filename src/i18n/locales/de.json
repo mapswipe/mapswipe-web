@@ -196,7 +196,16 @@
   },
   "validateProjectInstructions": {
     "seenAll": "sobald du alle Umrisse gesehen und klassifiziert hast.",
-    "classifyInstruction": "Benutze die Buttons, um deine Antwort zu geben"
+    "classifyInstruction": "Benutze die Buttons, um deine Antwort zu geben",
+    "compareTitle": "Vergleiche die beiden Bilder",
+    "compareDescription": "Jede Aufgabe zeigt zwei Bilder desselben Ortes.",
+    "beforeDescription": "das linke Bild zeigt den Ort vor dem Ereignis.",
+    "afterDescription": "das rechte Bild zeigt denselben Ort nach dem Ereignis.",
+    "compareReference": "Nutze das Vorher-Bild als Referenz und prüfe dann den Umriss im Nachher-Bild.",
+    "toggleOpacityBothImages": "Das gilt für beide Bilder gleichzeitig.",
+    "zoomTitle": "Hinein- und herauszoomen",
+    "zoomInstruction": "Nutze + und − im Nachher-Bild oder scrolle in einem der beiden Bilder. Beide Bilder zoomen und bewegen sich gemeinsam.",
+    "resetBothImages": "Zoom beider Bilder zurück auf die aktuelle Geometrie"
   },
   "compareProject": {
     "before": "Vorher",
