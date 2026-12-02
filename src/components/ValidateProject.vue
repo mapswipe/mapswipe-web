@@ -184,6 +184,7 @@ export default defineComponent({
 <template>
   <project-header :mission="mission" :title="project.projectTopic">
     <v-btn
+      v-if="!project.hasPreImagery"
       :title="$t('findProject.toggleOpacity')"
       :icon="'mdi-eye'.concat(transparent ? '-off' : '')"
       @click="transparent = !transparent"
@@ -203,7 +204,11 @@ export default defineComponent({
       @toggle-dialog="arrowKeys = !arrowKeys"
     >
       <template #instructions>
-        <validate-project-instructions :mission="mission" :options="options" />
+        <validate-project-instructions
+          :mission="mission"
+          :options="options"
+          :hasPreImagery="project.hasPreImagery"
+        />
       </template>
       <template #tutorial>
         <validate-project-tutorial
@@ -222,7 +227,7 @@ export default defineComponent({
       :task="tasks?.[taskIndex]"
       :tileServer="tileServers.tileServer"
       :preEventTileServer="tileServers.preEventTileServer"
-      :transparent="transparent"
+      v-model:transparent="transparent"
     />
     <v-alert
       v-else

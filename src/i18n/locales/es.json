@@ -195,7 +195,16 @@
     "imageryIncompleteDescription": "La configuración de sus imágenes está incompleta. Por favor, contacta con la persona responsable del proyecto."
   },
   "validateProjectInstructions": {
-    "seenAll": "en cuanto hayas clasificado todos los elementos."
+    "seenAll": "en cuanto hayas clasificado todos los elementos.",
+    "compareTitle": "Compara las dos imágenes",
+    "compareDescription": "Cada tarea muestra dos imágenes del mismo lugar.",
+    "beforeDescription": "la imagen de la izquierda muestra el lugar antes del evento.",
+    "afterDescription": "la imagen de la derecha muestra el mismo lugar después del evento.",
+    "compareReference": "Usa la imagen de antes como referencia y luego revisa la figura marcada en la imagen de después.",
+    "toggleOpacityBothImages": "Funciona en ambas imágenes a la vez.",
+    "zoomTitle": "Acercar y alejar",
+    "zoomInstruction": "Usa + y − en la imagen de después, o desplázate en cualquiera de las dos imágenes. Ambas imágenes se acercan y se mueven a la vez.",
+    "resetBothImages": "Volver a hacer zoom en ambas imágenes a la figura actual"
   },
   "compareProject": {
     "before": "Antes",

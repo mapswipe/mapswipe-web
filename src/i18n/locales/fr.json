@@ -195,7 +195,16 @@
     "imageryIncompleteDescription": "La configuration de ses images est incomplète. Veuillez contacter la personne responsable du projet."
   },
   "validateProjectInstructions": {
-    "seenAll": "as soon as you have seen and classified all the features."
+    "seenAll": "as soon as you have seen and classified all the features.",
+    "compareTitle": "Comparez les deux images",
+    "compareDescription": "Chaque tâche montre deux images du même endroit.",
+    "beforeDescription": "l'image de gauche montre l'endroit avant l'événement.",
+    "afterDescription": "l'image de droite montre le même endroit après l'événement.",
+    "compareReference": "Utilisez l'image d'avant comme référence, puis vérifiez la forme délimitée dans l'image d'après.",
+    "toggleOpacityBothImages": "Cela s'applique aux deux images à la fois.",
+    "zoomTitle": "Zoomer et dézoomer",
+    "zoomInstruction": "Utilisez + et − sur l'image d'après, ou faites défiler l'une ou l'autre image. Les deux images zooment et se déplacent ensemble.",
+    "resetBothImages": "Zoomer à nouveau les deux images sur la forme actuelle"
   },
   "compareProject": {
     "before": "Avant",
