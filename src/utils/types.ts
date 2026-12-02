@@ -89,6 +89,11 @@ export interface VectorTileServer {
   }
 }
 
+export interface RasterTileServerOverlay {
+  opacity: number
+  tileServer: TileServer
+}
+
 export type OverlayTileServer =
   | {
       type: 'vector'
@@ -96,7 +101,7 @@ export type OverlayTileServer =
     }
   | {
       type: 'raster'
-      raster: TileServer
+      raster: RasterTileServerOverlay
     }
 
 export interface Project {

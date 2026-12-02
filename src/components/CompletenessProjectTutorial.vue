@@ -171,7 +171,10 @@ const overlayTileServer = computed(() => {
   if (isNotDefined(props.tutorial.overlayTileServer)) {
     return {
       type: 'raster' as const,
-      raster: props.tutorial.tileServerB,
+      raster: {
+        opacity: 1,
+        tileServer: props.tutorial.tileServerB,
+      },
     } as OverlayTileServer
   }
 
