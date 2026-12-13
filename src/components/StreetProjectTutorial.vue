@@ -230,7 +230,7 @@ export default defineComponent({
           :endpoint="panoramaxEndpoint"
           :containerId="'panoramax_tutorial'"
           @dataloading="(e) => (isLoading = e)"
-          style="position: relative; height: calc(70vh - 390px)"
+          style="position: relative; height: calc(100vh - 430px)"
         />
         <street-project-task
           v-else-if="taskId && tutorial"
@@ -238,7 +238,7 @@ export default defineComponent({
           :taskId="taskId"
           :containerId="'mapillary_tutorial'"
           @dataloading="(e) => (isLoading = e.loading)"
-          style="position: relative; height: calc(70vh - 390px)"
+          style="position: relative; height: calc(100vh - 430px)"
         />
       </v-col>
     </v-row>
