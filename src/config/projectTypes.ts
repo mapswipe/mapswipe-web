@@ -1,18 +1,18 @@
 const projectTypes = {
   '1': {
-    name: 'Find',
+    name: 'Find Features',
     component: 'findProject',
   },
   '2': {
-    name: 'Validate',
+    name: 'Validate Footprints',
     component: 'validateProject',
   },
   '3': {
-    name: 'Compare',
+    name: 'Compare Dates',
     component: 'compareProject',
   },
   '4': {
-    name: 'Completeness',
+    name: 'Check Completeness',
     component: 'completenessProject',
   },
   '5': {
@@ -24,7 +24,7 @@ const projectTypes = {
     component: 'digitizeProject',
   },
   '7': {
-    name: 'Street',
+    name: 'View Streets',
     component: 'streetProject',
   },
   '9': {
@@ -32,7 +32,7 @@ const projectTypes = {
     component: 'locateFeaturesProject',
   },
   '10': {
-    name: 'Validate Image',
+    name: 'Assess Images',
     component: 'validateImageProject',
   },
 }
